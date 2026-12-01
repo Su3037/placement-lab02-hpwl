@@ -5,6 +5,8 @@ import {TEXT, REPO, TEACHER} from './content.js';
 import {createLab} from './lab.js';
 import {createPlayer} from './player.js';
 import {CHALLENGES, grade} from './grade.js';
+import {steinerHtml} from './steiner.js';
+import {stepperHtml, wireStepper} from './steiner-stepper.js';
 
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang') === 'en' ? 'en' : 'zh';
@@ -158,7 +160,7 @@ function wireNav() {
 async function main() {
   const app = document.getElementById('app');
   app.textContent = T.loading;
-  const [fx, films] = await Promise.all([data('data/fixtures.json'), data('data/films/index.json')]);
+  const [fx, films, steiner] = await Promise.all([data('data/fixtures.json'), data('data/films/index.json'), data('data/steiner.json')]);
   const slidesManifest = await data('slides/manifest.json').catch(() => null);
   const fixtures = prepareFixtures(fx);
   const other = lang === 'zh' ? 'en' : 'zh';
@@ -174,12 +176,15 @@ async function main() {
   ${sec('goals', '01', T.outcomesTitle, '', `<div class="grid-2"><div><ol class="objectives">${T.outcomes.map(o => `<li>${o}</li>`).join('')}</ol></div>
     <div><h3>${T.problemTitle}</h3><div class="problem">${T.problem.map(([k, v]) => `<div><b>${E(k)}</b><p>${E(v)}</p></div>`).join('')}</div></div></div>`)}
   ${sec('films', '02', T.filmsTitle, T.filmsIntro, '<div data-k="player"></div>', 'dark')}
-  ${sec('lesson', '03', T.lessonTitle, '', `<div class="lesson-layout"><nav class="lesson-toc">${[['background', T.backgroundTitle], ['definitions', T.defsTitle], ['worked', T.workedTitle], ['pseudocode', T.pseudoTitle]].map(([id, t], i) => `<a href="#${id}"><span>03.${i + 1}</span>${E(t)}</a>`).join('')}</nav>
+  ${sec('lesson', '03', T.lessonTitle, '', `<div class="lesson-layout"><nav class="lesson-toc">${[['background', T.backgroundTitle], ['definitions', T.defsTitle], ['worked', T.workedTitle], ['pseudocode', T.pseudoTitle], ['steiner', T.steinerTitle], ['algorithm', T.algoTitle]].map(([id, t], i) => `<a href="#${id}"><span>03.${i + 1}</span>${E(t)}</a>`).join('')}</nav>
     <div class="prose wide">
     <div class="lesson-part" id="background"><span class="part-no">03.1</span><h3>${T.backgroundTitle}</h3>${T.background.map(p => `<p>${p}</p>`).join('')}</div>
     <div class="lesson-part" id="definitions"><span class="part-no">03.2</span><h3>${T.defsTitle}</h3><div class="defs">${T.defs.map(d => `<article class="def"><div class="fig">${figure(fixtures, d.fig)}</div><h4>${d.term}</h4><p>${d.text}</p></article>`).join('')}</div></div>
     <div class="lesson-part" id="worked"><span class="part-no">03.3</span><h3>${T.workedTitle}</h3><p>${T.workedIntro}</p>${workedTable(fixtures)}<p class="callout">${T.workedNote}</p></div>
     <div class="lesson-part" id="pseudocode"><span class="part-no">03.4</span><h3>${T.pseudoTitle}</h3><pre class="code">${E(T.pseudo)}</pre><ul>${T.pseudoNotes.map(n => `<li>${n}</li>`).join('')}</ul></div>
+    <div class="lesson-part" id="steiner"><span class="part-no">03.5</span><h3>${E(T.steinerTitle)}</h3>${steinerHtml(steiner, T, lang)}</div>
+    <div class="lesson-part" id="algorithm"><span class="part-no">03.6</span><h3>${E(T.algoTitle)}</h3><p>${T.algo.intro}</p>${stepperHtml(T, lang)}
+      ${T.algo.parts.map(([h, p]) => `<h4>${h}</h4><p>${p}</p>`).join('')}<p class="callout">${T.algo.cost}</p><p class="small muted">${T.algo.filmNote}</p></div>
     </div></div>`)}
   ${sec('slides', '04', T.slidesTitle, `${T.slidesIntro} <a href="slides/hpwl-slides.${lang}.pdf">${T.slidesPdf}</a> · <a href="slides/hpwl-slides.${lang}.pptx">${T.slidesPptx}</a>`,
     `<div class="slides slide-view"><div class="slide-bar"><button type="button" class="btn small" data-a="prev">${T.prev}</button><span class="pageno slide-page"></span><button type="button" class="btn small" data-a="next">${T.next}</button></div>
@@ -199,6 +204,7 @@ async function main() {
   wireChallenges(app.querySelector('#challenges'), fixtures, lab);
   wireQuiz(app.querySelector('#quiz'));
   wireSlides(app.querySelector('#slides'), slidesManifest);
+  window.algoStepper = wireStepper(app.querySelector('[data-k="algo-walk"]'), T, lang);
   wireNav();
   await window.hpwlPlayer.ready.catch(e => console.error(e));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

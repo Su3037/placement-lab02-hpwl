@@ -25,6 +25,11 @@ Voice takes were rendered on the owner's Mac (macOS 26.5.2) with the basic Tingt
 to branch `voice-takes` (commit 38d01a7), then merged into `main`. The music track lives only in the owner's private
 folder (`/mnt/project-files/private-music/wenever.m4a`) and is never committed.
 
+Content deepening (2026-12-01): lesson part 03.5 and slide 11 measure HPWL against the exact rectilinear Steiner
+minimal tree on 3,600 random nets (`research/at-scale/hpwl_vs_steiner.py`, results in `research/at-scale/results.md`
+and `site/data/steiner.json`, checked by `tests/test_steiner.py`). The deck is now 14 slides. The narrated films were
+not changed; re-voicing with neural voices is planned separately.
+
 ## Deployment status
 
 - [x] Pages enabled with source “GitHub Actions”; each push to `main` deploys and the `verify` job runs

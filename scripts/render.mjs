@@ -4,7 +4,7 @@
 //   node scripts/render.mjs --film concise --stills [t1,t2,...]   one PNG per time (default: each cue's mid-point) -> build/stills/
 //   node scripts/render.mjs --film concise --range 20 45 --out x.mp4  a silent range (smoke test / clean rebuild)
 //   node scripts/render.mjs --film concise --full                   whole film + its audio -> site/media/concise.zh.mp4 (+ .jpg poster)
-// Films: story | concise | advanced | lab. Options: --lang zh|en  --fps 30  --workers 4  --crf 20
+// Films: story | concise | advanced | lab | algo. Options: --lang zh|en  --fps 30  --workers 4  --crf 20
 // Audio (scripts/mix_audio.py): story = the author's licensed track (not in the repo; HPWL_MUSIC_WENEVER or
 // /mnt/project-files/private-music/wenever.m4a), concise/lab = measured voice takes over the original NumPy score,
 // advanced = the original score only.
@@ -28,7 +28,7 @@ const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 
 const has = name => args.includes(`--${name}`);
 const lang = opt('lang', 'zh');
 const film = opt('film', 'concise');
-if (!['story', 'concise', 'advanced', 'lab'].includes(film)) throw new Error(`unknown film ${film}`);
+if (!['story', 'concise', 'advanced', 'lab', 'algo'].includes(film)) throw new Error(`unknown film ${film}`);
 const clockPath = `site/data/films/${film}.clock.${lang}.json`;
 const fps = Number(opt('fps', 30)), width = Number(opt('width', 1920)), height = Number(opt('height', 1080));
 const workers = Number(opt('workers', 4)), crf = Number(opt('crf', 20));
@@ -37,7 +37,7 @@ const clock = JSON.parse(readFileSync(join(ROOT, clockPath)));
 function sha(path) { return createHash('sha256').update(readFileSync(path)).digest('hex'); }
 function sourceHashes() {
   const files = ['site/render.html', 'site/css/film.css', 'site/css/fonts.css', clockPath, `site/data/films/${film}.json`, 'site/data/fixtures.json',
-    ...readdirSync(join(ROOT, 'site/js')).filter(f => ['domain.js', 'board.js', 'timeline.js', 'scene.js', 'walk.js'].includes(f)).map(f => `site/js/${f}`),
+    ...readdirSync(join(ROOT, 'site/js')).filter(f => ['domain.js', 'board.js', 'timeline.js', 'scene.js', 'walk.js', 'steiner-algo.js', 'steiner-walk.js'].includes(f)).map(f => `site/js/${f}`),
     ...(film === 'lab' && existsSync(join(ROOT, 'site/data/walk')) ? readdirSync(join(ROOT, 'site/data/walk')).map(f => `site/data/walk/${f}`) : []),
     ...readdirSync(join(ROOT, 'site/fonts')).filter(f => f.endsWith('.woff2')).map(f => `site/fonts/${f}`)].sort();
   return Object.fromEntries(files.map(f => [f, sha(join(ROOT, f))]));

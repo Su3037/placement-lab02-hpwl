@@ -22,7 +22,7 @@ const P = rel => new URL(rel, ROOT);
 const DRAFT = process.argv.includes('--draft');
 export const RULE = {zhBase: 0.8, zhRate: 4.5, enBase: 0.8, enRate: 15, minLine: 2.0, tail: 0.8, lastTail: 2.5, lead: 0.6};
 export const VOICE = {pause: 0.55, offset: 0.2, minLine: 1.6};
-export const ORDER = ['story', 'concise', 'advanced', 'lab'];
+export const ORDER = ['story', 'concise', 'advanced', 'lab', 'algo'];
 
 const visible = s => [...s].filter(ch => !/\s/.test(ch));
 const cjk = ch => /[　-〿㐀-鿿＀-￯—…“”]/.test(ch);

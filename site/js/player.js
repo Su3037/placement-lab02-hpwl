@@ -1,4 +1,4 @@
-// Film player: four films (科普 → 精讲 → 进阶 → 实验演示), each with a zh and an en version. Captions, chapters
+// Film player: five films (科普 → 精讲 → 进阶 → 实验演示 → 算法), each with a zh and an en version. Captions, chapters
 // and the frame-to-lab handoff all come from the clock of the version on screen: MP4 frame i was rendered at
 // t = i / fps, so the state of the frame on screen is stateAt(frameAt(currentTime) / fps). That state, not a
 // chapter preset, is what goes to the lab.

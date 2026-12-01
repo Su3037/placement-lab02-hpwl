@@ -18,7 +18,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install python-pptx==1.0.2 pypdf
+      - run: pip install python-pptx==1.0.2 pypdf numpy
       - name: Unit tests (JS + Python)
         run: npm test
       - name: Data build is reproducible (committed outputs unchanged)

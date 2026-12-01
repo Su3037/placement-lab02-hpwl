@@ -8,11 +8,12 @@
 
 - Repository: https://github.com/Su3037/placement-lab02-hpwl
 - Website: https://su3037.github.io/placement-lab02-hpwl/ (English: https://su3037.github.io/placement-lab02-hpwl/?lang=en)
-- Four films, each in Chinese and English (https://su3037.github.io/placement-lab02-hpwl/#films):
+- Five films, each in Chinese and English (https://su3037.github.io/placement-lab02-hpwl/#films):
   科普 popular science (cut to music) https://su3037.github.io/placement-lab02-hpwl/media/story.zh.mp4 ·
   精讲 concise (narrated) https://su3037.github.io/placement-lab02-hpwl/media/concise.zh.mp4 ·
   进阶 advanced https://su3037.github.io/placement-lab02-hpwl/media/advanced.zh.mp4 ·
-  实验演示 lab walkthrough (narrated) https://su3037.github.io/placement-lab02-hpwl/media/lab.zh.mp4
+  实验演示 lab walkthrough (narrated) https://su3037.github.io/placement-lab02-hpwl/media/lab.zh.mp4 ·
+  算法 algorithm (Steiner tree, step by step) https://su3037.github.io/placement-lab02-hpwl/media/algo.zh.mp4
   (English versions: replace `.zh.mp4` with `.en.mp4`)
 - Slides: [PDF zh](https://su3037.github.io/placement-lab02-hpwl/slides/hpwl-slides.zh.pdf) ·
   [PDF en](https://su3037.github.io/placement-lab02-hpwl/slides/hpwl-slides.en.pdf) · editable PPTX in the repository
@@ -30,7 +31,7 @@
   bound (48 for points, 49 with 1×1 footprints).
 - An interactive lab (drag, keyboard, touch; free vs fixed-pad mode; pin scan; contribution table; undo) with a
   “Try this frame” button that loads the exact coordinates of the paused film frame.
-- Eight graded challenges with hints and progress tracking, a six-question concept check, 13 slides as PDF and
+- Eight graded challenges with hints and progress tracking, a six-question concept check, 15 slides as PDF and
   PPTX, and a Python track (starter, independent reference, checker with 19 cases).
 - Reproducibility: `docs/REPRODUCIBILITY.md` lists the commands for the site, data, stills, sample, full film and
   slides. Test counts: see `docs/verification.md` (unit, Python, browser and media checks; a clean-clone rebuild

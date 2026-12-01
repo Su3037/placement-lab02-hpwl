@@ -275,3 +275,28 @@ table.contrib tfoot td { border-top: 1px solid var(--gold); font-weight: 600; }
 }
 @media (pointer: coarse) { .lang-switch a, .lang-switch span { padding: 12px 14px; } #app button.small { min-height: 40px; } .module-nav a { display: inline-flex; align-items: center; min-height: 40px; } }
 @media print { .topbar, .module-nav, .lab, .player-tools, .btn { display: none !important; } .dark { background: #fff; color: #000; } }
+
+/* 03.5 HPWL against the exact Steiner tree (site/js/steiner.js) */
+.steiner-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; margin: 22px 0; align-items: start; }
+.steiner-figs figure { margin: 0; }
+.steiner-figs svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
+.steiner-figs figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+@media (max-width: 760px) { .steiner-figs { grid-template-columns: minmax(0, 1fr); } .steiner-figs figure:first-child { max-width: 340px; } }
+table.steiner-table td:not(:first-child), table.steiner-table th:not(:first-child) { text-align: right; }
+
+/* 03.6 algorithm step-through (site/js/steiner-stepper.js) */
+.algo-walk { background: var(--cinema); color: var(--c-ink); border-radius: var(--radius); padding: 16px; margin: 22px 0; }
+.algo-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.algo-count { font: 400 13px var(--mono); color: var(--c-muted); min-width: 7em; text-align: center; }
+.algo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .algo-grid { grid-template-columns: minmax(0, 1fr); } }
+.algo-fig svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+.algo-text { font-size: 15.5px; line-height: 1.75; min-height: 7.5em; margin: 0 0 12px; color: var(--c-ink); }
+.algo-code { border: 1px solid var(--c-line); border-radius: 6px; padding: 8px 12px; margin-top: 10px; opacity: .55; }
+.algo-code.on { opacity: 1; border-color: var(--c-gold); }
+.algo-code h5 { margin: 0 0 4px; font: 600 12px var(--mono); letter-spacing: .08em; color: var(--c-teal); text-transform: uppercase; }
+.algo-pc { margin: 0; padding-left: 26px; font: 400 12.5px/1.7 var(--mono); color: #c9d8d0; }
+.algo-pc li { padding: 0 6px; border-radius: 3px; }
+.algo-pc li code { background: none; padding: 0; color: inherit; font-size: 1em; white-space: pre-wrap; }
+.algo-pc li.hl { background: rgba(226, 210, 170, .16); color: var(--c-gold); }
+#app .algo-walk button[disabled] { opacity: .45; cursor: default; }
