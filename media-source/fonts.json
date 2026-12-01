@@ -1,77 +1,77 @@
 {
- "glyphText": 780,
+ "glyphText": 827,
  "fonts": {
   "NotoSansSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/400Regular/NotoSansSC_400Regular.ttf",
    "sourceSha256": "d45f67f0a7c0ca3f256950777ce6a61cc7ce5f9696d02900cbbaac25f8aa7d16",
-   "sha256": "c97aea1496634e99be314777eab8cac8f90214e6d6ca2f3258e5bf8a09bdfa02",
-   "bytes": 116988
+   "sha256": "eef728febf97abda349335e6ebe8f343f5afc0e694b2cf32bcb74e236e5ff9e4",
+   "bytes": 122548
   },
   "NotoSansSC-Bold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-sc-0.4.4/package/700Bold/NotoSansSC_700Bold.ttf",
    "sourceSha256": "9a38ae0ab28cd5a256f9ea8e00dedc688aac17f7915fcb000572990afa956b96",
-   "sha256": "45bc1d21717d8591afa5c7c8a664aa3c426be5f02b3089e111730826da8ad3cb",
-   "bytes": 119512
+   "sha256": "587a3116b7d83f879fca27cdb00be9116b264a5268fd9a252d29a9f681b46108",
+   "bytes": 125136
   },
   "JetBrainsMono-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-jetbrains-mono-0.4.1/package/400Regular/JetBrainsMono_400Regular.ttf",
    "sourceSha256": "b6b1ff4ddefe36d7f2a6174e1d001cab374e594519ee9049af028d577b64c5f5",
-   "sha256": "003483b84443899726b599ed4ac8b025fae2250f64eaf964594554090f8fd371",
-   "bytes": 18336
+   "sha256": "ce1ea80027bafc4ebad2dee7ed8d88f9313e05d4541ac22b9f6026955ad3b322",
+   "bytes": 18380
   },
   "JetBrainsMono-Bold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-jetbrains-mono-0.4.1/package/700Bold/JetBrainsMono_700Bold.ttf",
    "sourceSha256": "a2349098b9e45419e7bf0e2958d6c4937a049dded37387b08be725be4c7615f3",
-   "sha256": "923023cb46936a8b8b7e8f197b86284929b91702336148f54ae3d02e70997bf7",
-   "bytes": 19096
+   "sha256": "0e7350576b1e6f6bac42d6fbffe6c72a091e8da6738a7e7dd17dbd36908f2cc2",
+   "bytes": 19088
   },
   "NotoSerifSC-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/400Regular/NotoSerifSC_400Regular.ttf",
    "sourceSha256": "c358a69de3df5f423a8946a7b03e3126fb6ba116f1130a463455b4e39e1f0742",
-   "sha256": "2aa4717623174839f2f90ca2b12076e47d580f7e37df2e7e3731f90bc47eb1d7",
-   "bytes": 152828
+   "sha256": "3246f9d1b916bf8e31d712e2ae5359c848b551fcda771e3e6cb31d0a34f97e9e",
+   "bytes": 160036
   },
   "NotoSerifSC-SemiBold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-serif-sc-0.4.4/package/600SemiBold/NotoSerifSC_600SemiBold.ttf",
    "sourceSha256": "5d19e0f438d4a30371f584d34a87c9232dba0a85237db63fe5337fe743487def",
-   "sha256": "a4d213c37dacf45a17cb7d23d0b9bd4a17dde7de857c739293f44a9925ca779f",
-   "bytes": 155012
+   "sha256": "167bcf589e2488f98bd17edcc490ec9f54703ba58ed442e4ef58eac6e50d9756",
+   "bytes": 162280
   },
   "Newsreader-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-newsreader-0.4.1/package/400Regular/Newsreader_400Regular.ttf",
    "sourceSha256": "da96d8de6be82192c7e6a6dea423167b573da3fae6e418fab3c86a0bafff523e",
-   "sha256": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
-   "bytes": 14676
+   "sha256": "b1a5ffd1a43b771cf4d4fd1e4cb8e2874feef9ebcf401595d2ae6ee8b84c9f4c",
+   "bytes": 14712
   },
   "Newsreader-Italic.woff2": {
    "source": "build/fontsrc/expo-google-fonts-newsreader-0.4.1/package/400Regular_Italic/Newsreader_400Regular_Italic.ttf",
    "sourceSha256": "4a71b6d9b241ed1bce613034a32384cd5bbc1baf30e518ce49c3e39a7cef26fe",
-   "sha256": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
-   "bytes": 16136
+   "sha256": "e1bf195be237c65b1674dc56c6336d545b84844453fad5d2dc55e881f35f092f",
+   "bytes": 16188
   },
   "Newsreader-Medium.woff2": {
    "source": "build/fontsrc/expo-google-fonts-newsreader-0.4.1/package/500Medium/Newsreader_500Medium.ttf",
    "sourceSha256": "64dadba9c887b4c871dfdc7d3146ae1e288cc26940baeacf9a313a30fd06e2d9",
-   "sha256": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
-   "bytes": 15516
+   "sha256": "054b2bfa5164a2d063e0883ea4e23d0259e72215b7123309cc39f9c6b860b1cc",
+   "bytes": 15536
   },
   "NotoSans-Regular.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/400Regular/NotoSans_400Regular.ttf",
    "sourceSha256": "fe8c022f48d8dd29f17b744d16f9346f4357e16f7d4f7be58b000ae7c291b614",
-   "sha256": "83c706bdf9a1c16c1af27eeada9776e7ff7215560f1dd36f5842c1b4359ad983",
-   "bytes": 12424
+   "sha256": "44f73d9fc8f57d45a358cf58037f5e3ac9a73253aa21dbc8ae8fedffb2765f63",
+   "bytes": 12428
   },
   "NotoSans-Italic.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/400Regular_Italic/NotoSans_400Regular_Italic.ttf",
    "sourceSha256": "feb3e57888ce3acb604f270c278cfb304c674306518771619ddbdefca42a066b",
-   "sha256": "96376f91cd1875cc4722ecfdfcbd06127e128cfe50d49840cee79a7ba932c399",
-   "bytes": 13412
+   "sha256": "aba892ae7968c79b222f6b533a05ebae1cb65003c36088d621e8cd04f6ec1068",
+   "bytes": 13440
   },
   "NotoSans-SemiBold.woff2": {
    "source": "build/fontsrc/expo-google-fonts-noto-sans-0.4.2/package/600SemiBold/NotoSans_600SemiBold.ttf",
    "sourceSha256": "e691fe27813ec6ed11d0a5be4c6c1f6739996ed682462eaa3244a6185217dd6c",
-   "sha256": "cba9a79f5952d0805e8d8b7a0143197ab33f23979e5e0156c0c2826142914f99",
-   "bytes": 12796
+   "sha256": "39cae8acff0933baf34bce565b647bd90931b051778a43ffed954114ab9f377e",
+   "bytes": 12840
   }
  }
 }
