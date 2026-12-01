@@ -48,7 +48,11 @@ try {
     check('lesson has background, definitions, worked example and pseudocode', await page.evaluate(() => ['background', 'definitions', 'worked', 'pseudocode'].every(id => document.querySelector(`#lesson #${id}`))));
     const st = await page.evaluate(() => ({rows: document.querySelectorAll('#steiner .steiner-table tbody tr').length, charts: document.querySelectorAll('#steiner svg.steiner-chart, #steiner svg.steiner-square').length, toc: [...document.querySelectorAll('.lesson-toc a')].map(a => a.hash).includes('#steiner'), text: document.querySelector('#steiner')?.textContent ?? ''}));
     check('03.5 Steiner part: chart, H figure, 9-row table, linked from the lesson contents', st.rows === 9 && st.charts === 2 && st.toc && st.text.includes('RSMT 60') && !/undefined|NaN/.test(st.text), st);
-    check('four film cards in order 科普 → 精讲 → 进阶 → 实验演示', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#films .film-card')].map(b => b.dataset.film))) === '["story","concise","advanced","lab"]');
+    check('five film cards in order 科普 → 精讲 → 进阶 → 实验演示 → 算法', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#films .film-card')].map(b => b.dataset.film))) === '["story","concise","advanced","lab","algo"]');
+    const algo0 = await page.evaluate(() => ({n: window.algoStepper.frames.length, count: document.querySelector('.algo-count').textContent, svg: Boolean(document.querySelector('.algo-fig svg'))}));
+    await page.click('[data-k="algo-walk"] [data-a="next"]');
+    const algo1 = await page.evaluate(() => ({count: document.querySelector('.algo-count').textContent, toc: [...document.querySelectorAll('.lesson-toc a')].some(a => a.hash === '#algorithm'), hl: document.querySelectorAll('.algo-code.on').length}));
+    check('03.6 step-through draws a frame and moves on Next', algo0.svg && algo0.n >= 10 && algo0.count !== algo1.count && algo1.toc, {algo0, algo1});
     const worked = await page.evaluate(() => [...document.querySelectorAll('#worked tfoot b')].map(b => b.textContent));
     check('worked table totals 52 / 116', worked[0] === '52' && worked[1] === '116', worked);
     check('lab starts at 52', await labTotal(page) === 52);
