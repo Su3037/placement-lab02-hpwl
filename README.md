@@ -5,9 +5,9 @@
 A self-contained teaching module for **half-perimeter wirelength (HPWL)**, the course's Placement Lab 02
 (module `module01-01-hpwl-metrics` of [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning),
 issue #25), in the author's course house style. One JavaScript domain model and one SVG board draw the website lab,
-every frame of all four films and every slide figure, so what a film shows is exactly what the lab computes.
+every frame of all five films and every slide figure, so what a film shows is exactly what the lab computes.
 
-一个关于 **半周长线长（HPWL）** 的完整教学模块，沿用作者课程的统一风格：同一套 JS 领域模型和同一个 SVG 棋盘同时绘制网页实验、四部影片的每一帧和讲义的每一张图。
+一个关于 **半周长线长（HPWL）** 的完整教学模块，沿用作者课程的统一风格：同一套 JS 领域模型和同一个 SVG 棋盘同时绘制网页实验、五部影片的每一帧和讲义的每一张图。
 
 ## What is in it · 内容
 
@@ -17,7 +17,7 @@ every frame of all four films and every slide figure, so what a film shows is ex
 | Four code-drawn films, each in zh and en: 科普 (cut to the author's music), 精讲 (narrated), 进阶 (silent), 实验演示 (narrated walkthrough of the real page); captions, chapters, transcripts | `site/media/<film>.<lang>.mp4`, `site/media/*.vtt`, `media-source/transcripts/` |
 | Interactive lab: drag / keyboard / touch, free vs fixed-anchor mode, 1×1 footprints, pin scan, undo/redo, export, “Try this frame” from the film | `site/js/lab.js`, `site/js/player.js` |
 | 8 graded challenges (any valid layout accepted, two-stage hints, studied vs independent progress) and a 6-question concept quiz | `site/js/grade.js`, `site/js/content.js` |
-| Slides: 14 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
+| Slides: 15 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Python track: starter with TODOs, independent reference, checker with 19 cases | `exercises/python/`, `site/downloads/hpwl-python.zip` |
 
 Numbers taught: teacher starter **52** (weighted 116), compact free-point reference **14** (weighted 30),

@@ -2,7 +2,7 @@
   "name": "placement-lab02-hpwl",
   "version": "1.0.0",
   "private": true,
-  "description": "HPWL teaching module: shared domain/board/timeline, four deterministic code-drawn films (zh + en), interactive lab.",
+  "description": "HPWL teaching module: shared domain/board/timeline, five deterministic code-drawn films (zh + en), interactive lab.",
   "license": "MIT",
   "type": "module",
   "engines": {"node": ">=20"},
