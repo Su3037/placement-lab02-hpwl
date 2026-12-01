@@ -1,6 +1,6 @@
 # Storyboard · 分镜
 
-Four films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from
+Five films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from
 `site/data/films/<id>.clock.<lang>.json` (built by `scripts/build-films.mjs`; decisions D-07, D-20 to D-24). Every frame is
 `Scene(stateAt(t))`; boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json`.
 

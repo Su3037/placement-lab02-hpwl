@@ -1,0 +1,62 @@
+WEBVTT
+
+g00
+00:00:00.000 --> 00:00:14.556
+I · The Hanan grid · The algorithm: building a short tree
+
+g01
+00:00:14.556 --> 00:00:32.156
+I · The Hanan grid · One net: how much wire?
+
+g02
+00:00:32.156 --> 00:00:55.600
+I · The Hanan grid · The Hanan grid: where branches can be
+
+g03
+00:00:55.600 --> 00:01:11.944
+II · Prim’s spanning tree · Prim, step 1
+
+g04
+00:01:11.944 --> 00:01:25.622
+II · Prim’s spanning tree · Prim, step 2
+
+g05
+00:01:25.622 --> 00:01:38.744
+II · Prim’s spanning tree · Prim, step 3
+
+g06
+00:01:38.744 --> 00:01:51.422
+II · Prim’s spanning tree · Prim, step 4
+
+g07
+00:01:51.422 --> 00:02:05.933
+II · Prim’s spanning tree · Pins only: the spanning tree
+
+g08
+00:02:05.933 --> 00:02:22.111
+III · Iterated 1-Steiner · 1-Steiner round 1: gains
+
+g09
+00:02:22.111 --> 00:02:31.933
+III · Iterated 1-Steiner · Add Steiner point s1
+
+g10
+00:02:31.933 --> 00:02:51.000
+III · Iterated 1-Steiner · 1-Steiner round 2: gains
+
+g11
+00:02:51.000 --> 00:03:00.822
+III · Iterated 1-Steiner · Add Steiner point s2
+
+g12
+00:03:00.822 --> 00:03:11.033
+III · Iterated 1-Steiner · No gain left: stop
+
+g13
+00:03:11.033 --> 00:03:25.878
+IV · The result · Three numbers side by side
+
+g99
+00:03:25.878 --> 00:03:43.311
+IV · The result · Summary
+

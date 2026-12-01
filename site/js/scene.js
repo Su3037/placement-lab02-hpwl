@@ -2,6 +2,10 @@
 // (frame export) and by the in-page scene preview. Pure string output from state; no timing logic here.
 import {Board, escapeText as E, netColor, cellColor} from './board.js';
 import {fmt} from './domain.js';
+import {steinerFrames, drawSteiner, PSEUDO} from './steiner-walk.js';
+
+let STEINER = null;
+const steinerWalk = () => (STEINER ??= steinerFrames());
 
 const TXT = {
   zh: {
@@ -174,6 +178,14 @@ const PANELS = {
     const run = nets.length ? `<div class="eq">total = ${nets.map(n => fmt(n.hpwl)).join(' + ')} = ${num(nets.reduce((a, n) => a + n.hpwl, 0))}</div>` : '';
     return `<pre class="code">${code}</pre>${run}`;
   },
+  steiner(s, t) {
+    const W = steinerWalk(), f = W.frames[s.panel.frame], lang = s.lang;
+    const algo = f.algo === 'none' ? (s.panel.frame === 0 ? null : 'steiner') : f.algo;
+    const code = algo ? `<pre class="code">${PSEUDO[lang][algo].map((l, i) => `<div class="${f.algo === algo && f.lines.includes(i) ? 'hl' : ''}"><i>${i + 1}</i>${E(l)}</div>`).join('')}</pre>` : '';
+    const at = W.frames.findIndex(x => x.id === 'rmst'), end = W.frames.length - 1;
+    const kv = [['HPWL', W.hpwl, true], [lang === 'zh' ? '生成树' : 'spanning tree', W.rmst, s.panel.frame >= at], [lang === 'zh' ? '斯坦纳树' : 'Steiner tree', W.steiner, s.panel.frame >= end - 1]];
+    return `${code}<div class="kv">${kv.map(([k, v, on]) => `<span class="${on ? 'on' : 'off'}">${E(k)} ${on ? num(v) : '·'}</span>`).join('')}</div>`;
+  },
   summary: (s, t) => `<ol class="summary">${t.summary.map((x, i) => `<li class="${i < s.panel.reveal ? 'on' : 'off'}">${E(x)}</li>`).join('')}</ol>`,
 };
 
@@ -185,6 +197,8 @@ export function Scene(state, script, {lang = 'zh', captions = true} = {}) {
   let boards;
   if (state.panel.kind === 'walk') {
     boards = walkStage(state, lang);
+  } else if (state.panel.kind === 'steiner') {
+    boards = `<div class="boards one">${drawSteiner(steinerWalk().frames[state.panel.frame], {width: 840, height: 840, lang})}</div>`;
   } else if (state.boards) {
     boards = `<div class="boards two">${state.boards.map((b, i) => `<figure><figcaption>${i === 0 ? t.compare.starter : t.compare.compact} · ${t.total} ${fmt(state.boardsMetrics[i].total)}</figcaption>${Board(b, {width: 560, height: 560, id: `film-board-${i}`, lang, compact: true})}</figure>`).join('')}</div>`;
   } else if (state.layout === 'wide') {

@@ -62,7 +62,7 @@ def main(film, lang, out):
         info.update(audio="music", track=f"{meta['track']} · {meta['artist']}", sourceSha256=sha(src), inRepository=False)
     else:
         cues = [s["start"] for s in clock["segments"]]
-        mood = {"concise": "calm", "advanced": "curious", "lab": "steady"}.get(film, "calm")
+        mood = {"concise": "calm", "advanced": "curious", "lab": "steady", "algo": "curious"}.get(film, "calm")
         bed = music.score(dur, cues, mood=mood, seed=7)
         if clock["kind"] == "voice":
             bed *= 10 ** (-9 / 20)  # duck the score under the narration

@@ -41,6 +41,8 @@ function view(fx, positions, extra = {}) {
 
 /** Build the cue-specific picture. `c` holds timing helpers for this cue. */
 const CUES = {
+  // 算法 film: one frame of the Steiner-tree walkthrough (site/js/steiner-walk.js) per cue; no placement board.
+  steiner_walk(FX, c) { return {board: null, panel: {kind: 'steiner', frame: c.cue.frame}}; },
   title(FX, c) {
     const T = FX.teacher;
     return {board: view(T, clone(T.placements.starter), {showBoxes: c.li >= 1 ? 'all' : 'none', highlights: {flylines: c.li >= 1 ? 0.35 : 0.55}}), panel: {kind: 'title'}};

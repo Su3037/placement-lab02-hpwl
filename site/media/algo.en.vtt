@@ -1,0 +1,142 @@
+WEBVTT
+
+g00-1
+00:00:00.600 --> 00:00:06.733
+HPWL only draws a box. How short can a wiring that really joins the pins be?
+
+g00-2
+00:00:06.733 --> 00:00:13.756
+Step by step: the Hanan grid, Prim’s spanning tree, iterated 1-Steiner.
+
+g01-1
+00:00:14.556 --> 00:00:21.578
+A five-pin net: P (0, 3), Q (4, 0), R (6, 4), S (5, 6), T (7, 8).
+
+g01-2
+00:00:21.578 --> 00:00:25.156
+Its box gives HPWL = 15.
+
+g01-3
+00:00:25.156 --> 00:00:31.356
+The question: how short can a horizontal-and-vertical wiring that really connects all five be?
+
+g02-1
+00:00:32.156 --> 00:00:38.178
+First the Hanan grid: a vertical and a horizontal line through every pin.
+
+g02-2
+00:00:38.178 --> 00:00:44.422
+5 × 5 lines cross at 25 points, 20 of them not pins.
+
+g02-3
+00:00:44.422 --> 00:00:51.111
+Hanan's theorem: some shortest tree branches only at these points.
+
+g02-4
+00:00:51.111 --> 00:00:54.800
+So these 20 are the only candidates.
+
+g03-1
+00:00:55.600 --> 00:01:02.400
+Prim step 1: each outside point's distance to the tree: Q 7, R 7, S 8, T 12.
+
+g03-2
+00:01:02.400 --> 00:01:08.644
+The shortest is Q (via P, 7); on a tie, the point listed first.
+
+g03-3
+00:01:08.644 --> 00:01:11.144
+It joins; tree length 7.
+
+g04-1
+00:01:11.944 --> 00:01:18.300
+Prim step 2: each outside point's distance to the tree: R 6, S 7, T 11.
+
+g04-2
+00:01:18.300 --> 00:01:22.322
+The shortest is R (via Q, 6).
+
+g04-3
+00:01:22.322 --> 00:01:24.822
+It joins; tree length 13.
+
+g05-1
+00:01:25.622 --> 00:01:31.422
+Prim step 3: each outside point's distance to the tree: S 3, T 5.
+
+g05-2
+00:01:31.422 --> 00:01:35.444
+The shortest is S (via R, 3).
+
+g05-3
+00:01:35.444 --> 00:01:37.944
+It joins; tree length 16.
+
+g06-1
+00:01:38.744 --> 00:01:44.100
+Prim step 4: each outside point's distance to the tree: T 4.
+
+g06-2
+00:01:44.100 --> 00:01:48.122
+The shortest is T (via S, 4).
+
+g06-3
+00:01:48.122 --> 00:01:50.622
+It joins; tree length 20.
+
+g07-1
+00:01:51.422 --> 00:01:57.444
+The minimum spanning tree over the pins alone (RMST) is 20, 5 more than HPWL 15.
+
+g07-2
+00:01:57.444 --> 00:02:05.133
+But it may only branch at pins; a branch point in between is often shorter.
+
+g08-1
+00:02:05.933 --> 00:02:15.289
+1-Steiner round 1: try adding each Hanan point, recompute the MST and see how much it saves (the gain).
+
+g08-2
+00:02:15.289 --> 00:02:21.311
+Tree length now 20; 6 points have a positive gain, the best is (4, 3), saving 3.
+
+g09-1
+00:02:22.111 --> 00:02:31.133
+Add Steiner point s1 = (4, 3). It has 3 links (degree 3, so it stays). The new MST is 17.
+
+g10-1
+00:02:31.933 --> 00:02:41.289
+1-Steiner round 2: try adding each Hanan point, recompute the MST and see how much it saves (the gain).
+
+g10-2
+00:02:41.289 --> 00:02:50.200
+Tree length now 17; 2 points have a positive gain, the best is (5, 4), saving 1 (tied with (6, 6); take the smaller x).
+
+g11-1
+00:02:51.000 --> 00:03:00.022
+Add Steiner point s2 = (5, 4). It has 3 links (degree 3, so it stays). The new MST is 16.
+
+g12-1
+00:03:00.822 --> 00:03:07.733
+Round 3: no Hanan point shortens the tree any more (largest gain 0), so stop.
+
+g12-2
+00:03:07.733 --> 00:03:10.233
+The result is 16.
+
+g13-1
+00:03:11.033 --> 00:03:19.833
+Trying every set of up to 3 Hanan points, the shortest is 16: here the heuristic found the optimum.
+
+g13-2
+00:03:19.833 --> 00:03:25.078
+Side by side: HPWL 15 ≤ Steiner tree 16 ≤ spanning tree 20.
+
+g99-1
+00:03:25.878 --> 00:03:36.011
+HPWL 15 is a lower bound, cheap enough to compute millions of times; the Steiner tree 16 is the shortest wiring; the spanning tree 20 may not branch in between.
+
+g99-2
+00:03:36.011 --> 00:03:40.811
+Step through it again in part 03.6 of the lesson page.
+

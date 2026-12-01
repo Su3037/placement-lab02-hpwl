@@ -110,5 +110,33 @@
     "provisional": false
    }
   }
+ },
+ {
+  "id": "algo",
+  "kind": "reading",
+  "title": {
+   "zh": "算法 · 怎样连出一棵短树",
+   "en": "Algorithm · Building a short tree"
+  },
+  "langs": {
+   "zh": {
+    "clock": "data/films/algo.clock.zh.json",
+    "video": "media/algo.zh.mp4",
+    "poster": "media/algo.zh.jpg",
+    "vtt": "media/algo.zh.vtt",
+    "chapters": "media/algo.chapters.zh.vtt",
+    "duration": 223.311,
+    "provisional": false
+   },
+   "en": {
+    "clock": "data/films/algo.clock.en.json",
+    "video": "media/algo.en.mp4",
+    "poster": "media/algo.en.jpg",
+    "vtt": "media/algo.en.vtt",
+    "chapters": "media/algo.chapters.en.vtt",
+    "duration": 223.311,
+    "provisional": false
+   }
+  }
  }
 ]

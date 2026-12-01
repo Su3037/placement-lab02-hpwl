@@ -1,4 +1,4 @@
-// Timeline: clocks of all four films, random-access determinism, cue boundaries, numbers vs goldens, handoff,
+// Timeline: clocks of all five films, random-access determinism, cue boundaries, numbers vs goldens, handoff,
 // captions, the music-locked title and the lab walkthrough.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,9 +26,9 @@ const seg = (f, scene) => {
 };
 const end = (f, scene) => f.at(seg(f, scene).sceneEnd - 0.05);
 
-test('index lists the four films in house order, each with a zh and an en version', () => {
-  assert.deepEqual(index.map(e => e.id), ['story', 'concise', 'advanced', 'lab']);
-  assert.deepEqual(index.map(e => e.kind), ['music', 'voice', 'reading', 'voice']);
+test('index lists the five films in house order, each with a zh and an en version', () => {
+  assert.deepEqual(index.map(e => e.id), ['story', 'concise', 'advanced', 'lab', 'algo']);
+  assert.deepEqual(index.map(e => e.kind), ['music', 'voice', 'reading', 'voice', 'reading']);
   for (const e of index) for (const l of ['zh', 'en']) assert.equal(e.langs[l].clock, `data/films/${e.id}.clock.${l}.json`);
 });
 
@@ -40,7 +40,7 @@ test('clocks are contiguous, ordered like their scripts and built from the curre
     assert.deepEqual(f.clock.violations, []);
   }
   // reading and music films share one clock across languages; voice films have one per language
-  for (const id of ['story', 'advanced']) assert.deepEqual(F(id, 'zh').clock.segments, F(id, 'en').clock.segments);
+  for (const id of ['story', 'advanced', 'algo']) assert.deepEqual(F(id, 'zh').clock.segments, F(id, 'en').clock.segments);
   assert.equal(F('story').clock.duration, 189.823);
 });
 

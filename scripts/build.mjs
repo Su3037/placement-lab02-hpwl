@@ -1,4 +1,4 @@
-// Deterministic local build (no network): data, the four films' clocks, captions, chapters, transcripts,
+// Deterministic local build (no network): data, the five films' clocks, captions, chapters, transcripts,
 // slides (PDF/JPG/PPTX), Python zip.
 //   node scripts/build.mjs [--no-slides]
 // Film rendering is separate (node scripts/render.mjs --film <id> --lang <zh|en> --full) because it takes minutes;
@@ -12,6 +12,7 @@ const run = (cmd, args) => { console.log(`$ ${cmd} ${args.join(' ')}`); const r 
 mkdirSync(`${ROOT}site/data`, {recursive: true});
 copyFileSync(`${ROOT}fixtures/hpwl-fixtures.json`, `${ROOT}site/data/fixtures.json`);
 copyFileSync(`${ROOT}content/slides.json`, `${ROOT}site/data/slides.json`);
+run('node', ['scripts/make-algo-film.mjs']);
 run('node', ['scripts/build-films.mjs', ...(process.argv.includes('--draft') ? ['--draft'] : [])]);
 run('python3', ['scripts/build-python-zip.py']);
 if (!process.argv.includes('--no-slides')) {
