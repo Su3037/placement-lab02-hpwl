@@ -17,7 +17,7 @@ every frame of all four films and every slide figure, so what a film shows is ex
 | Four code-drawn films, each in zh and en: 科普 (cut to the author's music), 精讲 (narrated), 进阶 (silent), 实验演示 (narrated walkthrough of the real page); captions, chapters, transcripts | `site/media/<film>.<lang>.mp4`, `site/media/*.vtt`, `media-source/transcripts/` |
 | Interactive lab: drag / keyboard / touch, free vs fixed-anchor mode, 1×1 footprints, pin scan, undo/redo, export, “Try this frame” from the film | `site/js/lab.js`, `site/js/player.js` |
 | 8 graded challenges (any valid layout accepted, two-stage hints, studied vs independent progress) and a 6-question concept quiz | `site/js/grade.js`, `site/js/content.js` |
-| Slides: 13 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
+| Slides: 14 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Python track: starter with TODOs, independent reference, checker with 19 cases | `exercises/python/`, `site/downloads/hpwl-python.zip` |
 
 Numbers taught: teacher starter **52** (weighted 116), compact free-point reference **14** (weighted 30),

@@ -30,7 +30,7 @@
   bound (48 for points, 49 with 1×1 footprints).
 - An interactive lab (drag, keyboard, touch; free vs fixed-pad mode; pin scan; contribution table; undo) with a
   “Try this frame” button that loads the exact coordinates of the paused film frame.
-- Eight graded challenges with hints and progress tracking, a six-question concept check, 13 slides as PDF and
+- Eight graded challenges with hints and progress tracking, a six-question concept check, 14 slides as PDF and
   PPTX, and a Python track (starter, independent reference, checker with 19 cases).
 - Reproducibility: `docs/REPRODUCIBILITY.md` lists the commands for the site, data, stills, sample, full film and
   slides. Test counts: see `docs/verification.md` (unit, Python, browser and media checks; a clean-clone rebuild

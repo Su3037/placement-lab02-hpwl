@@ -275,3 +275,11 @@ table.contrib tfoot td { border-top: 1px solid var(--gold); font-weight: 600; }
 }
 @media (pointer: coarse) { .lang-switch a, .lang-switch span { padding: 12px 14px; } #app button.small { min-height: 40px; } .module-nav a { display: inline-flex; align-items: center; min-height: 40px; } }
 @media print { .topbar, .module-nav, .lab, .player-tools, .btn { display: none !important; } .dark { background: #fff; color: #000; } }
+
+/* 03.5 HPWL against the exact Steiner tree (site/js/steiner.js) */
+.steiner-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; margin: 22px 0; align-items: start; }
+.steiner-figs figure { margin: 0; }
+.steiner-figs svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; }
+.steiner-figs figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+@media (max-width: 760px) { .steiner-figs { grid-template-columns: minmax(0, 1fr); } .steiner-figs figure:first-child { max-width: 340px; } }
+table.steiner-table td:not(:first-child), table.steiner-table th:not(:first-child) { text-align: right; }

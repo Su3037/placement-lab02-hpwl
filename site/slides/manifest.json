@@ -52,16 +52,21 @@
   },
   {
    "img": "slides/zh/slide-11.jpg",
+   "title": "放大：HPWL 离最短连线差多少",
+   "notes": "精确的 RSMT 用 Dreyfus–Wagner 在 Hanan 网格上求出。老师的 ABCD 包围盒是 16，最短树是 24。HPWL 有变化时，85% 到 94% 与 RSMT 同方向；但三到七成的局部移动 HPWL 根本不变，其中约一半其实改变了 RSMT。结论：HPWL 用来比较，不用来测量。"
+  },
+  {
+   "img": "slides/zh/slide-12.jpg",
    "title": "低 HPWL ≠ 好布局",
    "notes": "只看分数会奖励坍缩。固定焊盘时，ABCD、AB + BD、AC + CD 各至少 16，所以下限 48；方块不重叠时 EF 至少 1，下限 49。"
   },
   {
-   "img": "slides/zh/slide-12.jpg",
+   "img": "slides/zh/slide-13.jpg",
    "title": "伪代码",
    "notes": "老师的辅助函数会悄悄跳过未知引脚；我们先验证再计算，避免一个看似正常的部分分数。"
   },
   {
-   "img": "slides/zh/slide-13.jpg",
+   "img": "slides/zh/slide-14.jpg",
    "title": "小结与练习",
    "notes": "完成网站上的挑战与 Python 练习；起始 52、紧凑 14、加权 116 / 30 是要对上的数字。"
   }
@@ -119,16 +124,21 @@
   },
   {
    "img": "slides/en/slide-11.jpg",
+   "title": "At scale: HPWL against the shortest wiring",
+   "notes": "The exact RSMT comes from Dreyfus–Wagner on the Hanan grid. The teacher's ABCD box is 16; the shortest tree is 24. When HPWL changes, it moves the same way as the RSMT 85 to 94 percent of the time; but a third to two thirds of local moves leave HPWL unchanged, and about half of those do change the RSMT. Use HPWL to compare, not to measure."
+  },
+  {
+   "img": "slides/en/slide-12.jpg",
    "title": "Low HPWL ≠ good placement",
    "notes": "Score-only thinking rewards collapse. With fixed pads, ABCD, AB + BD and AC + CD are each at least 16, so the bound is 48; with non-overlap EF is at least 1, so 49."
   },
   {
-   "img": "slides/en/slide-12.jpg",
+   "img": "slides/en/slide-13.jpg",
    "title": "Pseudocode",
    "notes": "The teacher's helpers silently skip unknown pins; we validate before computing so no partial score looks normal."
   },
   {
-   "img": "slides/en/slide-13.jpg",
+   "img": "slides/en/slide-14.jpg",
    "title": "Summary and practice",
    "notes": "Do the challenges and the Python track; the numbers to match are starter 52, compact 14, weighted 116 / 30."
   }
